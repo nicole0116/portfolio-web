@@ -436,8 +436,7 @@ const WORKS = [
     client:"恆逸教育訓練中心", role:"資訊架構、介面設計、前端切版、互動功能", tools:"HTML、CSS、JavaScript",
     bg:"EC-Council 有 30 多張資安認證，原廠的認證路線圖是一張資訊密集的靜態大圖，讀者很難找到「我該考哪一張」。這個頁面把路線圖重新設計成可以操作的儀表板：選擇自己的職務或想走的職涯方向，對應的認證就會即時標示出來，從「看懂一張圖」變成「找到自己的路線」。",
     points:["篩選面板提供兩種入口：「職務角色」適合已經在資安領域工作的人，「職涯方向」適合還在探索方向的人","認證依 Foundational、Entry、Core、Specialisations、Executive 五個階段分欄，由左到右就是進修順序，選擇後的紅色卡片連起來就是一條學習路線","未選用的認證提供兩種顯示模式：「半透明淡出」保留全貌、方便比較，「完全隱藏」只留下自己的路線，讓讀者依需求切換","「重設所有篩選」放在面板右上角，隨時回到完整版圖重新探索","深藍底搭配原廠紅色，延續品牌識別，被選中的卡片用整塊紅色而不只是外框，在深色背景上一眼就能辨識","手機版把篩選改成下拉選單，五個階段改為由上到下排列，操作邏輯與電腦版一致"],
-    /* UX case study（草稿）：uxDraft:true 時只在網址加上 ?draft 才顯示，正式頁面仍是原本版本；內容確認後把 uxDraft 拿掉即可 */
-    uxDraft:true,
+    /* UX case study：有 ux 時內頁改用 uxHTML；若要先藏起來，加上 uxDraft:true，網址加 ?draft 才顯示 */
     ux:{
       lead:"把原廠 30 多張認證的靜態路線圖，重新設計成可以操作的職涯儀表板：<em>選一個職務，屬於你的路線就出現。</em>",
       kpi:[["30+","張認證即時篩選"],["2 種","入口：職務角色／職涯方向"],["5 階段","由左到右就是進修順序"]],
@@ -846,8 +845,9 @@ function uxHTML(w){
     ${sec("設計目標","GOALS",list(u.goals))}
     ${sec("資訊架構","INFORMATION ARCHITECTURE",`<p>${u.ia.intro}</p><ol class="cs-flow" style="--n:${u.ia.stages.length}">${u.ia.stages.map(x=>`<li><b>${x[0]}</b><p>${x[1]}</p></li>`).join("")}</ol>`+(u.iaShots?csShots(u.iaShots):""))}
     ${sec("關鍵設計決策","DESIGN DECISIONS",`<div class="cs-dec">${u.decisions.map(d=>`<div><small>${d.k}</small><b>${d.t}</b><p>${d.d}</p></div>`).join("")}</div>`)}
-    ${sec("最終設計","FINAL DESIGN","<p>下面可以直接操作：電腦版與手機版的完整頁面，以及篩選互動的每一個步驟。</p>")}
-    ${shotsHTML(w)}
+    ${sec("最終設計","FINAL DESIGN","<p>下面可以直接操作：先看篩選互動的每一個步驟，再看電腦版與手機版的完整頁面。</p>")}
+    ${w.demo?demoHTML(w.demo):""}
+    ${shotsHTML({...w,demo:null})}
     ${sec("成果與反思","RESULTS & REFLECTION",`<div class="cs-res">${u.results.map(r=>`<div><b>${r[0]}</b><small>${r[1]}</small></div>`).join("")}</div>`+note(u.resultNote)+(u.next?`<p style="margin-top:32px">如果有下一版，我會想做的事：</p>`+list(u.next):""))}`;
 }
 const showUX=w=>w.ux&&(!w.uxDraft||/[?&]draft\b/.test(location.search));
