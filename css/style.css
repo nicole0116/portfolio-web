@@ -588,6 +588,17 @@ button.d-fig:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 /* UX case study */
 .cs-dec p.ux-need{margin-top:12px;font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;color:var(--accent)}
 .cs-sec p b{color:var(--ink)}
+.ux-screens{margin:48px 0 16px}
+.ux-screens .shot-label small{margin-left:auto;color:var(--ink-3)}
+.ux-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 28px;background:var(--paper-2);padding:32px}
+.ux-grid figure{margin:0;min-width:0}
+.ux-grid .frame{display:block;width:100%;aspect-ratio:16/10;overflow:hidden;border:1px solid var(--ink);background:#fff;padding:0;box-shadow:8px 8px 0 rgba(21,21,21,.08);transition:transform .3s}
+.ux-grid .frame:hover{transform:translateY(-3px)}
+.ux-grid .frame img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.ux-grid figcaption{margin-top:12px;font-size:13.5px;color:var(--ink-2);line-height:1.7}
+.ux-grid figcaption b{display:block;font-family:var(--serif-tc);font-size:16px;color:var(--ink)}
+.mk.dev.solo .dev-browser{height:84%}
+@media (max-width:760px){.ux-grid{grid-template-columns:1fr;padding:18px;gap:28px}}
 
 /* 卡片示意圖：多版本收斂成一個 */
 .conv{width:100%;height:100%;display:grid;grid-template-columns:1fr 1.1fr 1fr;align-items:center;background:var(--ink);color:var(--paper);padding:7% 6%;box-shadow:10px 10px 0 rgba(21,21,21,.1);font-family:var(--mono)}

@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;600;900&family=Playfair+Display:ital,wght@0,600;0,800;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261201-2">
+<link rel="stylesheet" href="css/style.css?v=20261201-3">
 </head>
 <body class="guide-off"><!-- 導覽員暫時關閉：移除 guide-off 即可恢復 -->
 
@@ -469,6 +469,56 @@ const WORKS = [
         {i:"i-chart",t:"追蹤最常被選的職務",d:"記錄讀者最常選哪些職務，回饋給課程規劃，決定要優先開哪些班。"}]
     },
     result:[["30+","認證即時篩選"],["2 種","未選用認證顯示模式"]] },
+  { type:"web", tone:"ink", title:"PMP 輔考系統：線上模擬測驗與題庫後台", year:"2025",
+    hero:"images/thumbs/pmp-exam-home.jpg",
+    client:"恆逸教育訓練中心", role:"UI/UX 流程規劃、視覺設計、前端切版（與工程師合作）", tools:"HTML、CSS、Bootstrap、JavaScript",
+    bg:"給 PMP 課程學員使用的線上模擬測驗系統，學員可以依考試範圍練習、計時作答、看詳解；講師與助教則在後台維護題庫。",
+    ux:{
+      lead:"把 PMP 考試的作答節奏搬到線上：<em>學員練得像正式考試，講師管題庫不用找工程師。</em>",
+      kpi:[["4 種","測驗：三大範圍＋180 題模擬考"],["2 端","學員作答／題庫後台"],["10","個主要畫面與狀態"]],
+      problem:["PMP 學員上完課後，最需要的是大量練習，而且要習慣正式考試的節奏：限時作答、題目可以先標記、最後回頭檢查。",
+        "講師和助教則需要一個能自己新增、修改、上下架考題的地方，不用每次改題目都要請工程師處理。"],
+      problemNote:["分工","我負責整體 UI/UX 流程規劃、視覺設計與前端切版；工程師負責後端與功能開發，例如登入、計時、計分與題庫資料庫。"],
+      usersIntro:"系統有兩種使用者，需求完全不同：",
+      users:[
+        {k:"USER 01",t:"PMP 課程學員",d:"想在正式考試前大量練習，熟悉限時作答的壓力，並且知道自己錯在哪裡。",need:"學員端：選測驗 → 作答 → 看詳解"},
+        {k:"USER 02",t:"講師與助教",d:"需要持續新增、修正考題，依考試範圍分類，決定哪些題目要上架。",need:"管理端：題庫搜尋 → 編輯 → 上下架"}],
+      goals:[
+        {i:"i-clock",t:"作答節奏貼近正式考試",d:"計時、標記、回頭檢查，讓學員在練習時就習慣考場的操作方式。"},
+        {i:"i-check",t:"錯在哪裡，馬上知道",d:"交卷後每一題都看得到正確答案與詳解，不用另外對答案。"},
+        {i:"i-grid",t:"題庫自己管",d:"講師用表單就能新增、修改、分類和上下架考題。"}],
+      iaTitle:["學員作答流程","USER FLOW"],
+      ia:{intro:"我先把學員從進站到看完詳解的流程拆成五個步驟，再依每一步需要的資訊設計頁面：",
+        stages:[["選擇測驗","四張測驗卡，先看到題數和時間"],["登入","用課程帳號登入"],["計時作答","一題一頁，可標記、上下題切換"],["檢視總表","交卷前確認漏答與標記題"],["成績與詳解","每題顯示正解、對錯與說明"]]},
+      decisions:[
+        {k:"決策 01",t:"首頁用四張測驗卡，題數和時間先講清楚",d:"依 PMP 的 Waterfall、Agile & Hybrid、Agnostic 三大範圍，加上 180 題的完整模擬考，做成四張卡片。每張都標示題數與作答時間，學員點進去前就知道要花多久。"},
+        {k:"決策 02",t:"倒數計時和交卷按鈕固定在右上角",d:"作答時最在意的就是剩多少時間。倒數時間放在標題旁，旁邊是紅色的「結束並送出考卷」，隨時看得到，也不會和選項的按鈕混在一起。"},
+        {k:"決策 03",t:"一題一頁，加上「標記」",d:"一題一頁讓學員專心看題目。沒把握的題目可以先標記，被標記的題目上方會出現明顯的提示，之後回頭檢查時很好找。"},
+        {k:"決策 04",t:"單選、複選一眼分得出來",d:"題目下方標示「單選題」或「複選題」，複選題改用核取方塊，並在題目裡寫明要選幾個答案，避免學員選錯題型。"},
+        {k:"決策 05",t:"交卷前先看總表",d:"總表列出每一題的答案、是否作答、是否標記，學員交卷前能快速找出漏答的題目，也能只看標記過的題目。"},
+        {k:"決策 06",t:"詳解直接接在每一題下面",d:"成績頁上方是測驗時間與分數，下面每一題都用勾勾標出正解，搭配「回答正確」「回答錯誤」的色塊和答案詳解，不用另外對答案。"},
+        {k:"決策 07",t:"題庫後台：搜尋、篩選、上下架",d:"題庫列表提供關鍵字搜尋與類別標籤篩選，每一題可以直接編輯、預覽、下架。編輯頁把題目、選項、正確答案、考題分析與分類標籤放在同一張表單裡。"}],
+      team:[
+        {k:"我",t:"設計與前端",d:"整體 UI/UX 流程規劃、頁面架構、視覺設計，以及所有頁面的前端切版。"},
+        {k:"工程師",t:"功能與後端",d:"把切好的頁面串接成可以運作的系統：登入、計時、計分、作答紀錄與題庫資料庫。"}],
+      finalText:"下面是學員端與管理端的主要畫面，點選圖片可以放大。",
+      screens:[
+        {name:"學員端",items:[
+          {src:"images/pmp-exam/home.jpg",t:"首頁：選擇測驗",d:"四張測驗卡，標示題數與作答時間。"},
+          {src:"images/pmp-exam/login.jpg",t:"登入",d:"右側用情境照片，左側附上忘記密碼的說明。"},
+          {src:"images/pmp-exam/exam-single.jpg",t:"作答：單選題",d:"倒數計時與交卷按鈕固定在右上角。"},
+          {src:"images/pmp-exam/exam-flagged.jpg",t:"作答：已標記",d:"標記過的題目上方出現黃色提示。"},
+          {src:"images/pmp-exam/exam-multiple.jpg",t:"作答：複選題",d:"改用核取方塊，題目寫明要選幾個答案。"},
+          {src:"images/pmp-exam/exam-review.jpg",t:"交卷前總表",d:"每一題的答案、是否作答、是否標記。"},
+          {src:"images/pmp-exam/exam-result.jpg",t:"成績與詳解",d:"分數、正解勾勾、對錯色塊與答案詳解。"}]},
+        {name:"管理端",items:[
+          {src:"images/pmp-exam/admin-list.jpg",t:"題庫列表",d:"關鍵字搜尋、類別篩選、編輯／預覽／下架。"},
+          {src:"images/pmp-exam/admin-filter.jpg",t:"依類別篩選",d:"點選類別標籤，只列出該範圍的考題。"},
+          {src:"images/pmp-exam/admin-edit.jpg",t:"修改考題",d:"題目、選項、正確答案、考題分析與分類放在同一張表單。"}]}],
+      results:[["4 種","測驗類型"],["7 個","學員端畫面與狀態"],["3 個","題庫後台畫面"]],
+      outcome:[{i:"i-people",t:"設計與工程分工清楚",d:"我把流程和頁面切版完成，工程師專心處理功能，雙方以切好的頁面作為共同的規格。"}]
+    },
+    result:[["4 種","測驗類型"],["2 端","學員／後台"]] },
   { type:"ai", feature:true, tone:"ink", title:"用 AI 自動化流程，一次修正 3000+ 封 EDM 的資安弱點", year:"2026",
     client:"恆逸教育訓練中心", role:"問題分析、流程設計、AI 協作、品質驗證", tools:"AI 程式助理、資安弱點掃描、Git（請依實際工具修改）",
     bg:"EDM 資安弱掃後，需要更新 jQuery、Bootstrap 等程式元件並調整載入設定。我判斷根本原因是「多版本並存」，設計了 AI 批次改寫加人工把關的流程，約 10 天完成 3000+ 封 EDM 的函式庫統一與舊頁面整理（手動預估約 3 個月）。",
@@ -724,6 +774,7 @@ function mockup(w){
   if(w.cover)return `<div class="mk bn-cover">${w.cover.map((s,k)=>`<img class="c${k}" src="${s}" alt="${w.title}" loading="lazy" decoding="async">`).join("")}</div>`;
   if(w.shots){const th=f=>f.replace("images/","images/thumbs/");
     return `<div class="mk dev"><div class="dev-browser"><div class="bar"><i></i><i></i><i></i><u></u></div><div class="pg"><img src="${th(w.shots.desktop)}" alt="${w.title}（電腦版）" loading="lazy" decoding="async"></div></div><div class="dev-phone"><img src="${th(w.shots.mobile)}" alt="${w.title}（手機版）" loading="lazy" decoding="async"></div></div>`;}
+  if(w.hero)return `<div class="mk dev solo"><div class="dev-browser"><div class="bar"><i></i><i></i><i></i><u></u></div><div class="pg"><img src="${w.hero}" alt="${w.title}" loading="lazy" decoding="async"></div></div></div>`;
   if(w.img)return `<img src="${w.img}" alt="${w.title}" loading="lazy">`;
   /* 收斂示意圖：作品有 conv 欄位就用它，否則沿用案例一（jQuery／Bootstrap 版本統一） */
   if(w.conv||w.type==="ai"){
@@ -834,22 +885,30 @@ function caseHTML(w){
       `<p>修好這一次還不夠，還要讓問題不會再發生：</p><ul class="cs-list">${c.prevent.map(x=>`<li>${ic(x.i)}<span><b>${x.t}</b>${x.d}</span></li>`).join("")}</ul>`):""}`;
 }
 /* UX case study：問題 → 使用者 → 目標 → 資訊架構 → 設計決策 → 最終設計 → 成果與下一步 */
-function uxHTML(w){
+function uxHTML(w,idx){
   const u=w.ux;let n=0;
   const sec=(t,en,body)=>`<section class="cs-sec rv"><h4><span>${String(++n).padStart(2,"0")}</span>${t}<small>${en}</small></h4><div>${body}</div></section>`;
   const note=x=>x?`<div class="cs-note"><b>${x[0]}</b><span>${x[1]}</span></div>`:"";
   const list=a=>`<ul class="cs-list">${a.map(x=>`<li>${ic(x.i)}<span><b>${x.t}</b>${x.d}</span></li>`).join("")}</ul>`;
+  const cards=(a,extra)=>`<div class="cs-dec">${a.map(x=>`<div><small>${x.k}</small><b>${x.t}</b><p>${x.d}</p>${extra?extra(x):""}</div>`).join("")}</div>`;
+  const screens=u.screens?u.screens.map(g=>`<section class="ux-screens rv">
+      <div class="shot-label mono">${ic("i-layout","width:16px;height:16px")}${g.name}<small>${g.items.length} 個畫面</small></div>
+      <div class="ux-grid">${g.items.map(x=>`<figure><button type="button" class="frame" data-zoom="${idx}" data-zoom-src="${x.src}" data-zoom-title="${w.title}：${x.t}" data-cursor="放大看" aria-label="放大檢視：${x.t}"><img src="${x.src}" alt="${x.t}" loading="lazy" decoding="async"></button><figcaption><b>${x.t}</b>${x.d}</figcaption></figure>`).join("")}</div>
+    </section>`).join(""):"";
+  const [iaT,iaEn]=u.iaTitle||["資訊架構","INFORMATION ARCHITECTURE"];
   return `
     <div class="cs-lead rv"><p>${u.lead}</p>
-      <div class="cs-kpi">${u.kpi.map(k=>`<div><b>${k[0]}</b><small>${k[1]}</small></div>`).join("")}</div></div>
+      ${u.kpi?`<div class="cs-kpi">${u.kpi.map(k=>`<div><b>${k[0]}</b><small>${k[1]}</small></div>`).join("")}</div>`:""}</div>
     ${sec("背景與問題","PROBLEM",u.problem.map(x=>`<p>${x}</p>`).join("")+note(u.problemNote)+(u.problemShots?csShots(u.problemShots):""))}
-    ${sec("使用者是誰","USERS",`<p>從讀者「怎麼描述自己」出發，分成兩種人：</p><div class="cs-dec">${u.users.map(x=>`<div><small>${x.k}</small><b>${x.t}</b><p>${x.d}</p><p class="ux-need">→ ${x.need}</p></div>`).join("")}</div>`)}
+    ${sec("使用者是誰","USERS",`<p>${u.usersIntro||"從讀者「怎麼描述自己」出發，分成兩種人："}</p>`+cards(u.users,x=>`<p class="ux-need">→ ${x.need}</p>`))}
     ${sec("設計目標","GOALS",list(u.goals))}
-    ${sec("資訊架構","INFORMATION ARCHITECTURE",`<p>${u.ia.intro}</p><ol class="cs-flow" style="--n:${u.ia.stages.length}">${u.ia.stages.map(x=>`<li><b>${x[0]}</b><p>${x[1]}</p></li>`).join("")}</ol>`+(u.iaShots?csShots(u.iaShots):""))}
-    ${sec("關鍵設計決策","DESIGN DECISIONS",`<div class="cs-dec">${u.decisions.map(d=>`<div><small>${d.k}</small><b>${d.t}</b><p>${d.d}</p></div>`).join("")}</div>`)}
-    ${sec("最終設計","FINAL DESIGN","<p>下面可以直接操作：先看篩選互動的每一個步驟，再看電腦版與手機版的完整頁面。</p>"+note(u.aiNote))}
+    ${sec(iaT,iaEn,`<p>${u.ia.intro}</p><ol class="cs-flow" style="--n:${u.ia.stages.length}">${u.ia.stages.map(x=>`<li><b>${x[0]}</b><p>${x[1]}</p></li>`).join("")}</ol>`+(u.iaShots?csShots(u.iaShots):""))}
+    ${sec("關鍵設計決策","DESIGN DECISIONS",cards(u.decisions))}
+    ${u.team?sec("分工與協作","COLLABORATION",cards(u.team)):""}
+    ${sec("最終設計","FINAL DESIGN",`<p>${u.finalText||"下面可以直接操作：先看篩選互動的每一個步驟，再看電腦版與手機版的完整頁面。"}</p>`+note(u.aiNote))}
     ${w.demo?demoHTML(w.demo):""}
-    ${shotsHTML({...w,demo:null})}
+    ${w.shots?shotsHTML({...w,demo:null}):""}
+    ${screens}
     ${sec("成果與反思","RESULTS & REFLECTION",`<div class="cs-res">${u.results.map(r=>`<div><b>${r[0]}</b><small>${r[1]}</small></div>`).join("")}</div>`+note(u.resultNote)+(u.outcome?list(u.outcome):"")+(u.next?`<p style="margin-top:32px">如果有下一版，我會想做的事：</p>`+list(u.next):""))}`;
 }
 const showUX=w=>w.ux&&(!w.uxDraft||/[?&]draft\b/.test(location.search));
@@ -866,7 +925,7 @@ function renderDetail(i){
       <div>${ic("i-tool")}<span><small class="mono">Tools</small><b>${w.tools}</b></span></div>
       <div>${ic("i-clock")}<span><small class="mono">Year</small><b>${w.year}</b></span></div>
     </div>
-    ${showUX(w)?uxHTML(w):w.cs?caseHTML(w):`${w.installation?installationHTML(w,i):w.shots?shotsHTML(w):w.sets?setsHTML(w):w.img?`<button type="button" class="d-fig rv is-img" data-zoom="${i}" data-cursor="放大看" aria-label="放大檢視：${w.title}">${mockup(w)}</button>`:`<div class="d-fig rv">${mockup(w)}</div>`}
+    ${showUX(w)?uxHTML(w,i):w.cs?caseHTML(w):`${w.installation?installationHTML(w,i):w.shots?shotsHTML(w):w.sets?setsHTML(w):w.img?`<button type="button" class="d-fig rv is-img" data-zoom="${i}" data-cursor="放大看" aria-label="放大檢視：${w.title}">${mockup(w)}</button>`:`<div class="d-fig rv">${mockup(w)}</div>`}
     <div class="d-body">
       ${w.bg?`<section class="rv"><h4><span>01</span>專案背景</h4><p>${w.bg}</p></section>`:""}
       ${w.points?`<section class="rv"><h4><span>02</span>設計策略</h4><ul>${w.points.map(x=>`<li>${x}</li>`).join("")}</ul></section>`:""}
