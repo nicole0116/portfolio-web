@@ -543,6 +543,17 @@ const WORKS = [
         {i:"i-code",t:"網址自動整理，不再靠手動",d:"由程式依規則整理全站網址，避免漏頁；之後有新頁面，重新執行程式就能更新。"},
         {i:"i-target",t:"新課程頁更快被找到",d:"有了 sitemap，新上線的課程頁更容易被 Google 發現。"}]
     } },
+  { type:"banner", tone:"ink", title:"資安認證課程社群廣告 Banner 系列", year:"2025",
+    cover:["images/security-banners/ceh-a-1200x628.jpg","images/security-banners/oscp-1200x628.jpg"],
+    sets:[
+      {name:"A · CEH 白帽駭客認證（實景合成）",scale:.45,files:["images/security-banners/ceh-a-1200x628.jpg","images/security-banners/ceh-a-1200x1200.jpg"]},
+      {name:"B · CEH 白帽駭客認證（插畫）",scale:.45,files:["images/security-banners/ceh-b-1200x628.jpg","images/security-banners/ceh-b-1200x1200.jpg"]},
+      {name:"C · OSCP+ 認證課程",scale:.45,files:["images/security-banners/oscp-1200x628.jpg","images/security-banners/oscp-1200x1200.jpg"]},
+      {name:"D · 資安入門認證推薦",scale:.45,files:["images/security-banners/beginner-1200x628.jpg","images/security-banners/beginner-1200x1200.jpg"]}],
+    client:"恆逸教育訓練中心", role:"廣告文案、主視覺設計、圖像合成、多尺寸延展", tools:"Photoshop、Illustrator",
+    bg:"資安認證課程的社群廣告素材，涵蓋 CEH 白帽駭客、OSCP+ 滲透測試與資安入門認證三個主題。每組都製作 1200×628 橫式與 1200×1200 方形兩種尺寸，對應 Facebook、Instagram 與 LinkedIn 動態消息的常見版位。",
+    points:["CEH 製作兩種風格做比較：A 版用連帽駭客實景合成，營造神祕的攻防氛圍；B 版改用螢光綠、紫色的扁平插畫，畫面更年輕好親近","標題統一使用「全球最知名／白帽駭客認證 CEH」兩行結構，換風格也維持同樣的主訊息","OSCP+ 以原廠 OffSec 的紫色為底，搭配多個小駭客角色的插畫，傳達「挑戰高階滲透測試」的遊戲感","資安入門以數位雨背景搭配發光的鎖頭，大字「5」用漸層藍突顯，讓「專家推薦這 5 張」一眼就被看到","橫式與方形不是等比縮放：方形版把主角與標題改成上下排列，在手機動態牆上依然清楚"],
+    result:[["4 組","廣告主題"],["8 張","橫式／方形延展"]] },
   { type:"edm", tone:"accent", title:"Aruba 原廠授權認證課程促銷 EDM", year:"2023",
     shots:{desktop:"images/aruba-desktop.jpg", mobile:"images/aruba-mobile.jpg"},
     client:"恆逸教育訓練中心", role:"文案架構、視覺設計、插圖編排、切版", tools:"Illustrator、Photoshop、HTML Email",
@@ -611,11 +622,6 @@ const WORKS = [
     result:[["+48%","課程頁點擊率"],["2.6 分鐘","平均停留時間"]] },
   /* ---- 案例研究：有 cs 欄位就會改用 Case Study 版型 ----
      ○○ 處請換成實際數字；shots 的 src 填入圖片路徑後，虛線提示框就會換成圖片 */
-  { type:"banner", tone:"ink", title:"資安月活動 Banner 系列", year:"2025", label:"CYBER\nSECURITY\nMONTH", small:"早鳥 85 折",
-    client:"恆逸教育訓練中心", role:"主視覺設計、多尺寸延展", tools:"Photoshop、Illustrator",
-    bg:"年度資安月活動的主視覺與廣告素材，涵蓋 FB、IG、GDN 與官網輪播共 20 多種尺寸。",
-    points:["建立可延展的版型網格，確保多尺寸視覺一致","以網格線與大字標題營造科技感","主訊息控制在 8 字內，提升廣告辨識度"],
-    result:[["24 款","尺寸延展"],["1.8%","廣告點擊率"]] },
   { hidden:true, type:"edm", tone:"ink", title:"AI × Excel 五階段課程 EDM", year:"2026",
     client:"恆逸教育訓練中心", role:"文案修飾、視覺設計、切版", tools:"Figma、HTML/CSS、SVG",
     bg:"從 Excel 基礎到 VBA 自動化的五階段 AI 課程，要讓上班族一眼看懂「我該從哪一階開始」。",
@@ -862,7 +868,7 @@ function setsHTML(w){
     <div class="bset rv">
       <div class="shot-label mono">${ic("i-banner","width:16px;height:16px")}${s.name}<small>${s.files.length} 種尺寸</small></div>
       <div class="bset-grid">${s.files.map(f=>{const sz=f.match(/(\d+)x(\d+)\.\w+$/);return `
-        <figure style="--w:${sz[1]}px"><img src="${f}" width="${sz[1]}" height="${sz[2]}" alt="${w.title}：${s.name} ${sz[1]}×${sz[2]}" loading="lazy" decoding="async"><figcaption class="mono">${sz[1]} × ${sz[2]}${/\.gif$/.test(f)?" · GIF 動態":""}</figcaption></figure>`}).join("")}
+        <figure style="--w:${Math.round(sz[1]*(s.scale||1))}px"><img src="${f}" width="${sz[1]}" height="${sz[2]}" alt="${w.title}：${s.name} ${sz[1]}×${sz[2]}" loading="lazy" decoding="async"><figcaption class="mono">${sz[1]} × ${sz[2]}${/\.gif$/.test(f)?" · GIF 動態":""}</figcaption></figure>`}).join("")}
       </div>
     </div>`).join("")}</section>`;
 }
