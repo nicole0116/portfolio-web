@@ -585,6 +585,9 @@ button.d-fig:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .cs-shot figcaption{margin-top:10px;font-size:13px;color:var(--ink-3)}
 .cs-shot.wide{grid-column:1/-1}
 .cs-shot.wide .frame{aspect-ratio:21/9}
+/* UX case study */
+.cs-dec p.ux-need{margin-top:12px;font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;color:var(--accent)}
+.cs-sec p b{color:var(--ink)}
 
 /* 卡片示意圖：多版本收斂成一個 */
 .conv{width:100%;height:100%;display:grid;grid-template-columns:1fr 1.1fr 1fr;align-items:center;background:var(--ink);color:var(--paper);padding:7% 6%;box-shadow:10px 10px 0 rgba(21,21,21,.1);font-family:var(--mono)}

@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;600;900&family=Playfair+Display:ital,wght@0,600;0,800;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261201-1">
+<link rel="stylesheet" href="css/style.css?v=20261201-2">
 </head>
 <body class="guide-off"><!-- 導覽員暫時關閉：移除 guide-off 即可恢復 -->
 
@@ -436,6 +436,41 @@ const WORKS = [
     client:"恆逸教育訓練中心", role:"資訊架構、介面設計、前端切版、互動功能", tools:"HTML、CSS、JavaScript",
     bg:"EC-Council 有 30 多張資安認證，原廠的認證路線圖是一張資訊密集的靜態大圖，讀者很難找到「我該考哪一張」。這個頁面把路線圖重新設計成可以操作的儀表板：選擇自己的職務或想走的職涯方向，對應的認證就會即時標示出來，從「看懂一張圖」變成「找到自己的路線」。",
     points:["篩選面板提供兩種入口：「職務角色」適合已經在資安領域工作的人，「職涯方向」適合還在探索方向的人","認證依 Foundational、Entry、Core、Specialisations、Executive 五個階段分欄，由左到右就是進修順序，選擇後的紅色卡片連起來就是一條學習路線","未選用的認證提供兩種顯示模式：「半透明淡出」保留全貌、方便比較，「完全隱藏」只留下自己的路線，讓讀者依需求切換","「重設所有篩選」放在面板右上角，隨時回到完整版圖重新探索","深藍底搭配原廠紅色，延續品牌識別，被選中的卡片用整塊紅色而不只是外框，在深色背景上一眼就能辨識","手機版把篩選改成下拉選單，五個階段改為由上到下排列，操作邏輯與電腦版一致"],
+    /* UX case study（草稿）：uxDraft:true 時只在網址加上 ?draft 才顯示，正式頁面仍是原本版本；內容確認後把 uxDraft 拿掉即可 */
+    uxDraft:true,
+    ux:{
+      lead:"把原廠 30 多張認證的靜態路線圖，重新設計成可以操作的職涯儀表板：<em>選一個職務，屬於你的路線就出現。</em>",
+      kpi:[["30+","張認證即時篩選"],["2 種","入口：職務角色／職涯方向"],["5 階段","由左到右就是進修順序"]],
+      problem:["EC-Council 的認證路線圖是一張資訊密集的靜態大圖：30 多張認證、五個階段、各種職務對應，全部擠在同一個畫面裡。",
+        "讀者真正想問的只有一句：「<b>我該考哪一張？</b>」但靜態圖沒辦法回答這個問題，讀者只能自己對照職務名稱、一張一張找，在手機上還得放大縮小才看得清楚。"],
+      problemNote:["○○","請補充：這個需求是怎麼被發現的？例如課程顧問最常被問的問題、詢問表單內容、或原本頁面的跳出率"],
+      problemShots:[{src:"",cap:"原廠靜態路線圖（改版前）",tip:"放原廠那張靜態大圖，最好加上紅圈標出「讀者找不到自己路線」的地方"},
+                    {src:"images/ec-council-steps/step-01.jpg",cap:"改版後：可以操作的職涯地圖"}],
+      users:[
+        {k:"USER 01",t:"已經在資安領域工作的人",d:"知道自己的職務名稱，例如 SOC Analyst、Security Architect。想知道：以我現在的工作，下一張該考什麼？",need:"入口：職務角色"},
+        {k:"USER 02",t:"還在探索方向的人",d:"新手、想轉職的工程師或學生，還叫不出職務名稱，只知道自己對「攻擊」「防禦」或「管理」比較有興趣。",need:"入口：職涯方向"}],
+      goals:[
+        {i:"i-user",t:"從「我」出發，而不是從「認證」出發",d:"讀者不必先看懂 30 多張認證的名稱，選擇自己的職務或方向就好。"},
+        {i:"i-flow",t:"看得出進修順序",d:"不只告訴讀者要考哪幾張，也要讓他知道先後順序。"},
+        {i:"i-grid",t:"篩選之後，不失去全貌",d:"有人想專注在自己的路線，也有人想比較不同職務的差別，兩種需求都要照顧到。"},
+        {i:"i-edm",t:"手機上也能操作",d:"不能只是把大圖縮小，手機版要有自己的操作方式。"}],
+      ia:{intro:"我把原本的大圖拆成兩層資料：<b>橫向是五個階段</b>，決定認證的排列位置；<b>每張認證再標上適用的職務與職涯方向</b>，讀者選擇後，用這些標籤即時篩選。",
+        stages:[["Foundational","入門基礎，建立資安觀念"],["Entry","進入資安領域的第一張專業認證"],["Core","各職務的核心技能"],["Specialisations","依專長深入的進階認證"],["Executive","管理與決策層級"]]},
+      iaShots:[{src:"",cap:"資料對照表：認證 × 職務",tip:"放你整理的對照表（Excel 或 Figma 都可以），呈現每張認證對應哪些職務"},
+               {src:"",cap:"草圖／線框稿",tip:"放最早的手繪草圖或線框稿，讓人看到從想法到定稿的過程"}],
+      decisions:[
+        {k:"決策 01",t:"兩種入口，而不是一個搜尋框",d:"搜尋框需要讀者先知道關鍵字，但探索方向的人根本叫不出職務名稱。所以提供「職務角色」與「職涯方向」兩種入口，兩種使用者都能從自己熟悉的詞開始。"},
+        {k:"決策 02",t:"未選用的認證：淡出與隱藏都保留",d:"只用隱藏，讀者會失去全貌；只用淡出，路線又不夠突出。最後兩種都做，用右上角的切換讓讀者自己決定：想比較就淡出，想專注就隱藏。"},
+        {k:"決策 03",t:"選中的卡片用整塊紅色，不只是外框",d:"深藍底上，細外框在小卡片上不夠明顯。改成整塊原廠紅色，選中的認證連起來就是一條看得見的路線，也延續品牌識別。"},
+        {k:"決策 04",t:"手機版改成下拉選單＋直向排列",d:"把五個階段的橫向大圖塞進手機，只能左右滑動找卡片。手機版改為下拉選單篩選、階段由上到下排列，操作邏輯和電腦版一樣，只是方向換了。"},
+        {k:"決策 05",t:"「重設篩選」永遠找得到",d:"讀者探索幾個職務後，常常想回到完整版圖重新比較。所以把「重設所有篩選」固定放在面板右上角，隨時可以重來。"}],
+      results:[["30+","張認證可即時篩選"],["2 種","未選用認證顯示模式"],["2 版","電腦／手機 RWD"]],
+      resultNote:["○○","請補充上線後的數據或回饋：例如平均停留時間、課程頁點擊、課程顧問或學員的回饋"],
+      next:[
+        {i:"i-check",t:"標記「我已經有的認證」",d:"讓讀者勾選已取得的認證，路線圖只顯示還沒考的下一步。"},
+        {i:"i-link",t:"每張認證直接連到課程",d:"從「知道要考什麼」直接接到「報名哪一門課」，縮短轉換路徑。"},
+        {i:"i-chart",t:"追蹤最常被選的職務",d:"記錄讀者最常選哪些職務，回饋給課程規劃，決定要優先開哪些班。"}]
+    },
     result:[["30+","認證即時篩選"],["2 種","未選用認證顯示模式"]] },
   { type:"ai", feature:true, tone:"ink", title:"用 AI 自動化流程，一次修正 3000+ 封 EDM 的資安弱點", year:"2026",
     client:"恆逸教育訓練中心", role:"問題分析、流程設計、AI 協作、品質驗證", tools:"AI 程式助理、資安弱點掃描、Git（請依實際工具修改）",
@@ -801,6 +836,25 @@ function caseHTML(w){
     ${c.prevent?sec("後續機制","PREVENTION",
       `<p>修好這一次還不夠，還要讓問題不會再發生：</p><ul class="cs-list">${c.prevent.map(x=>`<li>${ic(x.i)}<span><b>${x.t}</b>${x.d}</span></li>`).join("")}</ul>`):""}`;
 }
+/* UX case study：問題 → 使用者 → 目標 → 資訊架構 → 設計決策 → 最終設計 → 成果與下一步 */
+function uxHTML(w){
+  const u=w.ux;let n=0;
+  const sec=(t,en,body)=>`<section class="cs-sec rv"><h4><span>${String(++n).padStart(2,"0")}</span>${t}<small>${en}</small></h4><div>${body}</div></section>`;
+  const note=x=>x?`<div class="cs-note"><b>${x[0]}</b><span>${x[1]}</span></div>`:"";
+  const list=a=>`<ul class="cs-list">${a.map(x=>`<li>${ic(x.i)}<span><b>${x.t}</b>${x.d}</span></li>`).join("")}</ul>`;
+  return `
+    <div class="cs-lead rv"><p>${u.lead}</p>
+      <div class="cs-kpi">${u.kpi.map(k=>`<div><b>${k[0]}</b><small>${k[1]}</small></div>`).join("")}</div></div>
+    ${sec("背景與問題","PROBLEM",u.problem.map(x=>`<p>${x}</p>`).join("")+note(u.problemNote)+(u.problemShots?csShots(u.problemShots):""))}
+    ${sec("使用者是誰","USERS",`<p>從讀者「怎麼描述自己」出發，分成兩種人：</p><div class="cs-dec">${u.users.map(x=>`<div><small>${x.k}</small><b>${x.t}</b><p>${x.d}</p><p class="ux-need">→ ${x.need}</p></div>`).join("")}</div>`)}
+    ${sec("設計目標","GOALS",list(u.goals))}
+    ${sec("資訊架構","INFORMATION ARCHITECTURE",`<p>${u.ia.intro}</p><ol class="cs-flow" style="--n:${u.ia.stages.length}">${u.ia.stages.map(x=>`<li><b>${x[0]}</b><p>${x[1]}</p></li>`).join("")}</ol>`+(u.iaShots?csShots(u.iaShots):""))}
+    ${sec("關鍵設計決策","DESIGN DECISIONS",`<div class="cs-dec">${u.decisions.map(d=>`<div><small>${d.k}</small><b>${d.t}</b><p>${d.d}</p></div>`).join("")}</div>`)}
+    ${sec("最終設計","FINAL DESIGN","<p>下面可以直接操作：電腦版與手機版的完整頁面，以及篩選互動的每一個步驟。</p>")}
+    ${shotsHTML(w)}
+    ${sec("成果與下一步","RESULTS & NEXT",`<div class="cs-res">${u.results.map(r=>`<div><b>${r[0]}</b><small>${r[1]}</small></div>`).join("")}</div>`+note(u.resultNote)+(u.next?`<p style="margin-top:32px">如果有下一版，我會想做的事：</p>`+list(u.next):""))}`;
+}
+const showUX=w=>w.ux&&(!w.uxDraft||/[?&]draft\b/.test(location.search));
 function renderDetail(i){
   const w=WORKS[i], L=WORKS.length, ok=k=>!isLB(WORKS[k]);
   let a=i,b=i;do{a=(a-1+L)%L}while(!ok(a)&&a!==i);do{b=(b+1)%L}while(!ok(b)&&b!==i);
@@ -814,7 +868,7 @@ function renderDetail(i){
       <div>${ic("i-tool")}<span><small class="mono">Tools</small><b>${w.tools}</b></span></div>
       <div>${ic("i-clock")}<span><small class="mono">Year</small><b>${w.year}</b></span></div>
     </div>
-    ${w.cs?caseHTML(w):`${w.installation?installationHTML(w,i):w.shots?shotsHTML(w):w.sets?setsHTML(w):w.img?`<button type="button" class="d-fig rv is-img" data-zoom="${i}" data-cursor="放大看" aria-label="放大檢視：${w.title}">${mockup(w)}</button>`:`<div class="d-fig rv">${mockup(w)}</div>`}
+    ${showUX(w)?uxHTML(w):w.cs?caseHTML(w):`${w.installation?installationHTML(w,i):w.shots?shotsHTML(w):w.sets?setsHTML(w):w.img?`<button type="button" class="d-fig rv is-img" data-zoom="${i}" data-cursor="放大看" aria-label="放大檢視：${w.title}">${mockup(w)}</button>`:`<div class="d-fig rv">${mockup(w)}</div>`}
     <div class="d-body">
       ${w.bg?`<section class="rv"><h4><span>01</span>專案背景</h4><p>${w.bg}</p></section>`:""}
       ${w.points?`<section class="rv"><h4><span>02</span>設計策略</h4><ul>${w.points.map(x=>`<li>${x}</li>`).join("")}</ul></section>`:""}
