@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;600;900&family=Playfair+Display:ital,wght@0,600;0,800;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261201-3">
+<link rel="stylesheet" href="css/style.css?v=20261216-1">
 </head>
 <body class="guide-off"><!-- 導覽員暫時關閉：移除 guide-off 即可恢復 -->
 
@@ -603,6 +603,39 @@ const WORKS = [
         {i:"i-chart",t:"有效索引頁數增加",d:"修正後，有效索引的頁數增加，原本搜尋不到的課程頁重新被 Google 收錄。"},
         {i:"i-target",t:"學員更容易找到課程",d:"課程頁能在搜尋結果中出現，潛在學員搜尋時就能找到對應的課程。"}]
     } },
+  { type:"ai", tone:"ink", title:"官網表單送出流程優化：用 AI 協作修改 Angular 表單", year:"2026",
+    client:"恆逸教育訓練中心", role:"問題分析、表單驗證流程設計、AI 協作修改、測試驗收", tools:"AI 程式助理、Angular（官網既有架構）",
+    conv:{plain:true,from:["必填欄位","我不是機器人","同意條款"],to:["紅字標出漏填","捲到第一個漏填處"],k:"CLEAR",label:"漏填的欄位、機器人驗證與同意條款，送出時都會以紅字提示，並捲動到第一個漏填處"},
+    cs:{
+      lead:"官網的諮詢表單漏填時，「送出」按鈕會直接鎖住，也不說哪裡沒填。我把它改成<em>按鈕一律可以按</em>，按下後<em>標出所有漏填欄位</em>，讓使用者馬上知道要補哪裡。官網使用我不熟悉的 Angular 架構，所以<em>由我定義問題與規則、AI 協助修改程式</em>，先在測試機逐一測試五個表單，確認無誤才部署到正式官網。",
+      kpi:[["5 個","表單一致改善"],["0","卡住卻不知原因的狀態"]],
+      problem:[
+        "官網的諮詢表單，只要有必填欄位沒填，「送出」按鈕就會鎖住按不下去，畫面上也沒有任何提示。",
+        "使用者只看到按鈕沒反應，不知道是哪一格漏了，只能從頭一格一格檢查，有些人可能就直接離開了。對課程官網來說，這些都是差一步就留下資料的潛在學員。",
+        "同樣的問題出現在五個表單：EDM 資料索取、課程資料索取、簡章索取、取消訂閱 EDM、線上報名課程。"],
+      decisions:[
+        {k:"判斷 01",t:"不鎖按鈕，按下去才告訴你缺什麼",d:"鎖住的按鈕只說了「不行」，沒說「為什麼」。讓按鈕一律可以按，送出時再檢查，使用者每一次按下都會得到回應。"},
+        {k:"判斷 02",t:"一次標出所有漏填，而不是一次一個",d:"如果只提示第一個錯誤，使用者補完又被擋下一格，會更挫折。所以一次用紅字標出全部漏填欄位，看一眼就知道總共要補幾格。"},
+        {k:"判斷 03",t:"自動捲到第一個漏填處",d:"表單較長時，漏填的欄位可能在畫面外，使用者看不到紅字。送出後自動捲到第一個漏填處，不用自己往上找。"},
+        {k:"判斷 04",t:"「我不是機器人」與「同意條款」也要提醒",d:"這兩項不是一般輸入框，最容易被忽略，也最常是卡住的原因。所以和其他欄位一樣，加上清楚的紅字提醒。"},
+        {k:"判斷 05",t:"五個表單用同一套規則",d:"同一個網站的表單行為應該一致，使用者在哪個表單都用同樣的方式知道自己漏了什麼。"},
+        {k:"判斷 06",t:"不熟悉的架構，就把「該怎麼運作」講清楚",d:"官網使用我不熟悉的 Angular 架構。但我知道使用者卡在哪裡、表單應該怎麼回應，所以把問題和期望的行為寫成明確的規則交給 AI，由 AI 找出相關程式並修改；改完之後，我用使用者的角度實際操作，確認每一種漏填情況都有正確提示。"}],
+      flowTitle:"我和 AI 的分工",
+      flow:[
+        {t:"找出問題",who:"me",d:"實際操作五個表單，確認漏填時按鈕會鎖住、而且沒有任何提示。"},
+        {t:"定義規則",who:"me",d:"寫下改版後的行為：按鈕一律可按、紅字標出所有漏填、捲到第一個漏填處，機器人驗證與同意條款也要提醒。"},
+        {t:"修改程式",who:"ai",d:"AI 依規則找出 Angular 中相關的表單程式，修改驗證與提示的寫法，套用到五個表單。"},
+        {t:"測試機驗收",who:"me",d:"先放到測試機，逐一測試每個表單的各種漏填組合，有問題就回饋給 AI 調整，直到全部正確。"},
+        {t:"部署正式官網",who:"me",d:"測試機確認無誤後才部署到正式官網，上線後再實際操作一次，確認五個表單都正常。"}],
+      outcome:[
+        {i:"i-check",t:"送出時馬上知道要補哪裡",d:"不再卡在按鈕按不下去、卻不知道原因的狀態。"},
+        {i:"i-grid",t:"五個表單行為一致",d:"EDM 資料索取、課程資料索取、簡章索取、取消訂閱 EDM、線上報名課程，都用同一套提示方式。"},
+        {i:"i-target",t:"減少差一步就流失的潛在學員",d:"表單是官網留下學員資料的最後一步，讓這一步更順，就是直接幫助招生。"}],
+      shots:{
+        result:[{src:"images/form-validation/before.png",cap:"修正前：漏填時「確認送出」變灰、滑鼠顯示禁止符號，按不下去，也看不出漏了哪一格",fit:true},
+                {src:"images/form-validation/after.png",cap:"修正後：按鈕一律可以按，按下後每個漏填處都以紅字提示",fit:true}]
+      }
+    } },
   { type:"ai", tone:"ink", title:"用 AI 協作寫 Python，自動產生全站 sitemap", year:"2026",
     client:"恆逸教育訓練中心", role:"需求規劃、AI 協作開發、結果驗證", tools:"Python、AI 程式助理、Google Search Console",
     conv:{plain:true,from:["網站網址","收錄規則","排除規則","Python 程式"],to:["sitemap.xml","提交成功"],k:"OUTPUT",label:"整理網站網址並依規則過濾，由 Python 程式產出 sitemap.xml"},
@@ -854,7 +887,7 @@ document.querySelectorAll("#filters button").forEach(b=>{
 
 /* ===== work detail ===== */
 function csShots(arr){
-  return `<div class="cs-shots">${arr.map(x=>`<figure class="cs-shot ${x.wide?"wide":""}"><div class="frame">${x.src
+  return `<div class="cs-shots">${arr.map(x=>`<figure class="cs-shot ${x.wide?"wide":""} ${x.fit?"fit":""}"><div class="frame">${x.src
     ?`<img src="${x.src}" alt="${x.cap}" loading="lazy">`
     :`<div class="todo">${ic("i-camera")}<b>建議圖片：${x.cap}</b>${x.tip}</div>`}</div><figcaption>${x.cap}</figcaption></figure>`).join("")}</div>`;
 }
