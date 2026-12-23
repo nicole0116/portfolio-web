@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;600;900&family=Playfair+Display:ital,wght@0,600;0,800;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261216-1">
+<link rel="stylesheet" href="css/style.css?v=20261223-1">
 </head>
 <body class="guide-off"><!-- 導覽員暫時關閉：移除 guide-off 即可恢復 -->
 
@@ -469,6 +469,67 @@ const WORKS = [
         {i:"i-chart",t:"追蹤最常被選的職務",d:"記錄讀者最常選哪些職務，回饋給課程規劃，決定要優先開哪些班。"}]
     },
     result:[["30+","認證即時篩選"],["2 種","未選用認證顯示模式"]] },
+  { type:"web", tone:"ink", title:"資安選課指南：把 AI 樣板整合成好用的選課工具", year:"2026",
+    pair:{desktop:"images/thumbs/course-finder-desktop.jpg", mobile:"images/thumbs/course-finder-mobile.jpg"},
+    client:"恆逸資安學習中心", role:"流程整合、UI/UX 設計、RWD、前端修改", tools:"HTML、CSS、JavaScript",
+    bg:"企劃用 AI 做出了一個選課網站樣板，功能都有，但流程卡、畫面亂。我把它整合成一條順暢的找課流程，重新設計視覺與互動，並完成手機、平板、電腦的適配。",
+    ux:{
+      lead:"企劃用 AI 做出了一個功能齊全的選課網站樣板，但流程接不起來、畫面也不好看。我把它整合成<em>三種找課方式、一路走到洽詢都順手</em>的選課工具。",
+      kpi:[["3 種","找課方式：測驗／選方向／搜尋"],["8 種","裝置寬度逐一檢查"],["100+","個版本小步迭代"]],
+      problem:["企劃希望學員能在官網上自己找到適合的資安課程，先用 AI 做出網站樣板：3 題測驗、選方向與程度、關鍵字搜尋、選課清單、課程比較、分享，該有的功能都有。",
+        "但實際操作起來，<b>功能各自存在，流程卻接不起來</b>：測驗題目一次全部攤開、結果頁的重點和次要資訊混在一起、搜尋後看不出用了哪些條件、找不到課程就停在那裡。畫面上黃、橘、綠、藍多種顏色混用，按鈕樣式各不相同；手機版還有浮動按鈕擋住內容、課程名稱被切碎。"],
+      problemNote:["範圍","課程內容與開課時間沿用原本的資料來源，這次改的是呈現方式與操作流程。"],
+      problemShots:[{src:"images/course-finder/before-result.jpg",cap:"改版前：AI 樣板的測驗結果頁，動作按鈕不明顯、推薦理由和其他資訊混在一起",fit:true}],
+      usersIntro:"來到選課指南的學員，大致是三種狀態，所以要有三種入口：",
+      users:[
+        {k:"USER 01",t:"還不確定方向的人",d:"知道自己想學資安，但不知道該從哪個領域、哪個程度開始。",need:"入口：回答 3 題找課"},
+        {k:"USER 02",t:"知道想學什麼的人",d:"已經有方向，例如國際標準或紅隊，想看完整的學習路徑和每個階段的課。",need:"入口：選方向 → 選程度"},
+        {k:"USER 03",t:"心裡已經有關鍵字的人",d:"例如 CEH、ISO、勒索軟體，只想直接搜尋，再用開課時間等條件篩選。",need:"入口：關鍵字搜尋"}],
+      goals:[
+        {i:"i-flow",t:"每一步都知道下一步",d:"從找課、比較到洽詢串成同一條路，任何一步都能「重新選擇」。"},
+        {i:"i-target",t:"顏色有意義，樣式一致",d:"顏色只用來表達固定的意思，按鈕與互動狀態全站統一。"},
+        {i:"i-phone",t:"手機上一樣好用",d:"不只是把畫面縮小，要用行動裝置習慣的操作方式。"},
+        {i:"i-link",t:"和官網是同一個網站",d:"接上官網共用導覽列與頁尾，學員能順利回到其他頁面。"}],
+      iaTitle:["找課流程","USER FLOW"],
+      ia:{intro:"我把三種找課方式整理成同一條主線：<b>不論從哪個入口進來，最後都會走到「選課清單 → 比較 → 洽詢」</b>。",
+        stages:[["選擇入口","測驗、選方向、搜尋三擇一"],["縮小範圍","逐題回答／選程度／加篩選條件"],["看推薦與路徑","推薦課程 → 學習路徑 → 其他方向"],["加入清單比較","並排比較時數、證照、開課日"],["洽詢與分享","一鍵複製清單，分享連結保留結果"]]},
+      decisions:[
+        {k:"決策 01",t:"測驗逐題出現，沒答到的先鎖定",d:"樣板把 3 題一次攤開，選項太多容易放棄。改成答完一題才出現下一題，上方步驟列顯示進度，已答的題目標示「已選：○○」。「選方向」也用同一套步驟樣式，兩種找課方式操作邏輯一致。"},
+        {k:"決策 02",t:"結果頁依閱讀順序重排",d:"改為推薦課程（前 3 名）→ 完整學習路徑 → 相關方向 → 資料來源，由重要到次要。「分享結果／重新選擇」從不起眼的文字連結改成按鈕，放在標題右側。"},
+        {k:"決策 03",t:"顏色只表達固定的意思",d:"樣板多種顏色混用，看不出重點。改以深藍、品牌藍、青色為主；暖橘色只用在「第 1 名推薦／你在這裡」，綠色只用在「數發部認可」，顏色本身就是提示。"},
+        {k:"決策 04",t:"搜尋條件看得見，找不到也有出路",d:"結果標題直接寫「找到 9 堂和 ISO 有關的課程」，關鍵字和篩選條件變成可以移除的標籤；結果下方提供「回答 3 題找課」「自己選方向和程度」兩個入口，不讓學員停在死路。"},
+        {k:"決策 05",t:"加入清單要有感覺，洽詢要省事",d:"原本只有文字提示，學員不確定有沒有加成功。改成按鈕彈跳、小圓點飛入清單、數字跳動。清單裡可以並排比較課程，按「我要洽詢」會自動複製清單內容，到表單直接貼上。"},
+        {k:"決策 06",t:"手機版用行動裝置的習慣",d:"選課清單改成圓形浮動按鈕，不擋內容並顯示已選數量；子分類篩選改成一排左右滑動，右側用箭頭提示還有更多；平板與手機的學習路徑改成直排時間軸，課程名稱完整好讀。"},
+        {k:"決策 07",t:"訂出一套全站規格",d:"接上官網共用導覽列與頁尾。主要、次要按鈕與滑過、已選取狀態統一規格，字級分成區塊標題 32px、課名 22px、說明 15px 三層，掃讀更容易。"}],
+      team:[
+        {k:"企劃",t:"功能需求與 AI 樣板",d:"定義網站要有哪些功能，並用 AI 產出可以操作的樣板。"},
+        {k:"我",t:"流程整合、UI/UX 與實作",d:"把功能串成順暢的找課流程，重新設計視覺與互動，完成 RWD 與前端修改，再依回饋逐項調整。"}],
+      compare:[
+        {name:"電腦版",items:[
+          {t:"首頁",before:"images/course-finder/before-home.jpg",after:"images/course-finder/after-home.jpg",d:"接上官網導覽列；主視覺改為品牌色的盾牌插圖；兩種找課方式改成並排的卡片，各自有明確的開始按鈕。"},
+          {t:"測驗結果",before:"images/course-finder/before-result.jpg",after:"images/course-finder/after-result.jpg",d:"「分享結果／重新選擇」改成按鈕放在標題右側；第 1 名用暖橘色強調，推薦理由獨立成區塊。"},
+          {t:"學習路徑",before:"images/course-finder/before-path.jpg",after:"images/course-finder/after-path.jpg",d:"階段圓圈與名稱置中，「你在這裡」改用旗子標示；課程卡片統一品牌藍，建議課程用暖橘色。"},
+          {t:"關鍵字搜尋",before:"images/course-finder/before-search.jpg",after:"images/course-finder/after-search.jpg",d:"標題直接寫出找到幾堂、和什麼有關，關鍵字變成可移除的標籤；下方提供另外兩種找課入口。"}]},
+        {name:"手機版",mob:true,items:[
+          {t:"首頁",before:"images/course-finder/before-m-home.jpg",after:"images/course-finder/after-m-home.jpg",d:"加入漢堡選單；熱門關鍵字靠左；主視覺不再被搜尋卡片遮住。"},
+          {t:"測驗結果",before:"images/course-finder/before-m-result.jpg",after:"images/course-finder/after-m-result.jpg",d:"分享與重新選擇移到標題右側；選課清單改成圓形浮動按鈕。"},
+          {t:"學習路徑",before:"images/course-finder/before-m-path.jpg",after:"images/course-finder/after-m-path.jpg",d:"子分類篩選可左右滑動；時間軸變窄、卡片變寬；浮動按鈕顯示已選課程數。"}]}],
+      finalText:"下面是改版後的主要功能畫面，點選圖片可以放大。",
+      screens:[
+        {name:"功能畫面",items:[
+          {src:"images/course-finder/quiz.jpg",t:"3 題測驗",d:"常見情境快速開始，沒答到的題目先鎖定。"},
+          {src:"images/course-finder/direction.jpg",t:"選方向和程度",d:"已選的方向用深藍標示，步驟列顯示目前進度。"},
+          {src:"images/course-finder/list.jpg",t:"我的選課清單",d:"可單堂移除、比較課程、一鍵洽詢。"},
+          {src:"images/course-finder/compare.jpg",t:"課程比較表",d:"多堂課並排比較，捲動時表頭與左欄固定。"}]}],
+      results:[["3 種","找課方式串成同一條流程"],["8 種","裝置寬度逐一截圖檢查"],["100+","個版本備份，每一步都能還原"]],
+      outcome:[
+        {i:"i-check",t:"每次修改都實際驗證",d:"依回饋小步修改，每次都在電腦、平板、手機尺寸截圖確認；功能面另以自動化腳本檢查篩選數量、按鈕尺寸與清單狀態。"},
+        {i:"i-layout",t:"留下一套能延用的規格",d:"這次建立的按鈕、色彩、卡片規格，可以作為全站設計規範，套用到其他課程頁面。"}],
+      next:[
+        {i:"i-chart",t:"加上成效追蹤",d:"在「開始測驗」「加入清單」「課程比較」「我要洽詢」「分享」加上分析事件，看改版後的使用率與洽詢轉換。"},
+        {i:"i-phone",t:"實機測試與全站同步",d:"上線前用 iPhone、Android 與 iPad 實機再確認；把新的漢堡選單樣式同步到共用頁首，讓全站一致。"}]
+    },
+    result:[["3 種","找課方式"],["8 種","裝置寬度檢查"]] },
   { type:"web", tone:"ink", title:"PMP 輔考系統：線上模擬測驗與題庫後台", year:"2025",
     hero:"images/thumbs/pmp-exam-home.jpg",
     client:"恆逸教育訓練中心", role:"UI/UX 流程規劃、視覺設計、前端切版（與工程師合作）", tools:"HTML、CSS、Bootstrap、JavaScript",
@@ -805,8 +866,9 @@ const pad = n => String(n).padStart(2,"0");
 function mockup(w){
   /* 多尺寸 Banner：列表卡片並排展示兩個代表排版 */
   if(w.cover)return `<div class="mk bn-cover">${w.cover.map((s,k)=>`<img class="c${k}" src="${s}" alt="${w.title}" loading="lazy" decoding="async">`).join("")}</div>`;
-  if(w.shots){const th=f=>f.replace("images/","images/thumbs/");
-    return `<div class="mk dev"><div class="dev-browser"><div class="bar"><i></i><i></i><i></i><u></u></div><div class="pg"><img src="${th(w.shots.desktop)}" alt="${w.title}（電腦版）" loading="lazy" decoding="async"></div></div><div class="dev-phone"><img src="${th(w.shots.mobile)}" alt="${w.title}（手機版）" loading="lazy" decoding="async"></div></div>`;}
+  /* pair：只給列表卡片用的電腦＋手機縮圖（已是縮圖路徑），內頁不會出現捲動長圖 */
+  if(w.shots||w.pair){const th=w.pair?f=>f:f=>f.replace("images/","images/thumbs/"),s=w.pair||w.shots;
+    return `<div class="mk dev"><div class="dev-browser"><div class="bar"><i></i><i></i><i></i><u></u></div><div class="pg"><img src="${th(s.desktop)}" alt="${w.title}（電腦版）" loading="lazy" decoding="async"></div></div><div class="dev-phone"><img src="${th(s.mobile)}" alt="${w.title}（手機版）" loading="lazy" decoding="async"></div></div>`;}
   if(w.hero)return `<div class="mk dev solo"><div class="dev-browser"><div class="bar"><i></i><i></i><i></i><u></u></div><div class="pg"><img src="${w.hero}" alt="${w.title}" loading="lazy" decoding="async"></div></div></div>`;
   if(w.img)return `<img src="${w.img}" alt="${w.title}" loading="lazy">`;
   /* 收斂示意圖：作品有 conv 欄位就用它，否則沿用案例一（jQuery／Bootstrap 版本統一） */
@@ -926,7 +988,15 @@ function uxHTML(w,idx){
   const cards=(a,extra)=>`<div class="cs-dec">${a.map(x=>`<div><small>${x.k}</small><b>${x.t}</b><p>${x.d}</p>${extra?extra(x):""}</div>`).join("")}</div>`;
   const screens=u.screens?u.screens.map(g=>`<section class="ux-screens rv">
       <div class="shot-label mono">${ic("i-layout","width:16px;height:16px")}${g.name}<small>${g.items.length} 個畫面</small></div>
-      <div class="ux-grid">${g.items.map(x=>`<figure><button type="button" class="frame" data-zoom="${idx}" data-zoom-src="${x.src}" data-zoom-title="${w.title}：${x.t}" data-cursor="放大看" aria-label="放大檢視：${x.t}"><img src="${x.src}" alt="${x.t}" loading="lazy" decoding="async"></button><figcaption><b>${x.t}</b>${x.d}</figcaption></figure>`).join("")}</div>
+      <div class="ux-grid ${g.mob?"mob":""}">${g.items.map(x=>`<figure><button type="button" class="frame" data-zoom="${idx}" data-zoom-src="${x.src}" data-zoom-title="${w.title}：${x.t}" data-cursor="放大看" aria-label="放大檢視：${x.t}"><img src="${x.src}" alt="${x.t}" loading="lazy" decoding="async"></button><figcaption><b>${x.t}</b>${x.d}</figcaption></figure>`).join("")}</div>
+    </section>`).join(""):"";
+  /* compare：改版前後對照，每組左右並排，點圖可放大 */
+  const zf=(src,t)=>`<button type="button" class="frame" data-zoom="${idx}" data-zoom-src="${src}" data-zoom-title="${w.title}：${t}" data-cursor="放大看" aria-label="放大檢視：${t}"><img src="${src}" alt="${t}" loading="lazy" decoding="async"></button>`;
+  const compare=u.compare?u.compare.map(g=>`<section class="ux-screens rv">
+      <div class="shot-label mono">${ic(g.mob?"i-phone":"i-web","width:16px;height:16px")}${g.name}<small>${g.items.length} 組對照</small></div>
+      <div class="ux-cmp ${g.mob?"mob":""}">${g.items.map(x=>`<div class="cmp-item">
+        <div class="cmp-pair"><figure>${zf(x.before,x.t+"（改版前）")}<figcaption class="mono">BEFORE · 改版前</figcaption></figure><figure class="aft">${zf(x.after,x.t+"（改版後）")}<figcaption class="mono">AFTER · 改版後</figcaption></figure></div>
+        <p><b>${x.t}</b>${x.d}</p></div>`).join("")}</div>
     </section>`).join(""):"";
   const [iaT,iaEn]=u.iaTitle||["資訊架構","INFORMATION ARCHITECTURE"];
   return `
@@ -938,6 +1008,7 @@ function uxHTML(w,idx){
     ${sec(iaT,iaEn,`<p>${u.ia.intro}</p><ol class="cs-flow" style="--n:${u.ia.stages.length}">${u.ia.stages.map(x=>`<li><b>${x[0]}</b><p>${x[1]}</p></li>`).join("")}</ol>`+(u.iaShots?csShots(u.iaShots):""))}
     ${sec("關鍵設計決策","DESIGN DECISIONS",cards(u.decisions))}
     ${u.team?sec("分工與協作","COLLABORATION",cards(u.team)):""}
+    ${u.compare?sec("改版前後對照","BEFORE / AFTER",`<p>${u.compareText||"同一個畫面，改版前後並排比較，點選圖片可以放大。"}</p>`)+compare:""}
     ${sec("最終設計","FINAL DESIGN",`<p>${u.finalText||"下面可以直接操作：先看篩選互動的每一個步驟，再看電腦版與手機版的完整頁面。"}</p>`+note(u.aiNote))}
     ${w.demo?demoHTML(w.demo):""}
     ${w.shots?shotsHTML({...w,demo:null}):""}
@@ -1296,7 +1367,7 @@ const INTENTS=[
   a:"如果只能看一件，推薦<b>EC-Council 認證職涯地圖互動網頁</b>：把原廠 30 多張認證的靜態路線圖，重新設計成可以操作的儀表板。選擇自己的職務或職涯方向，對應的認證就會即時標示出來，從「看懂一張圖」變成「找到自己的路線」。",
   acts:[GO("看這個專案",WK("EC-Council")),GO("看全部作品","works","all")]},
  {keys:["網站","官網","形象","web","landing"],
-  a:"網站設計目前收錄 3 件，包含資安認證形象網站、AI 專案管理系列課程網站，以及開發者學習路徑網站。",
+  a:"網站設計目前收錄 4 件，包含 EC-Council 認證職涯地圖、資安選課指南改版、PMP 輔考系統，以及 Google Search Console 除錯與索引修復。",
   acts:[GO("只看網站作品","works","web")]},
  {keys:["edm","電子報","一頁式","銷售頁","郵件"],
   a:"一頁式 EDM 都附有電腦版與手機版的完整頁面截圖，可以直接在框內捲動瀏覽。Nicole 很重視資訊動線和 CTA 設計，每一件都會先想清楚讀者最在意什麼，再決定版面順序。",

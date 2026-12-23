@@ -863,3 +863,20 @@ footer .container{display:flex;justify-content:space-between;gap:20px;flex-wrap:
 
 /* 有 hidden 屬性的元素一律隱藏（避免被 display:flex 等覆蓋） */
 [hidden]{display:none!important}
+/* 改版前後對照（ux.compare）與手機比例畫面 */
+.ux-grid.mob{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.ux-grid.mob .frame{aspect-ratio:390/844}
+.ux-cmp{display:grid;gap:40px;background:var(--paper-2);padding:32px}
+.ux-cmp.mob{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:36px 28px}
+.cmp-pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cmp-pair figure{margin:0;min-width:0}
+.cmp-pair .frame{display:block;width:100%;aspect-ratio:16/10;overflow:hidden;border:1px solid var(--ink-3);background:#fff;padding:0;transition:transform .3s}
+.ux-cmp.mob .cmp-pair .frame{aspect-ratio:390/844}
+.cmp-pair .aft .frame{border-color:var(--ink);box-shadow:8px 8px 0 rgba(21,21,21,.08)}
+.cmp-pair .frame:hover{transform:translateY(-3px)}
+.cmp-pair img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.cmp-pair figcaption{margin-top:8px;font-size:11px;letter-spacing:.1em;color:var(--ink-3)}
+.cmp-pair .aft figcaption{color:var(--accent)}
+.cmp-item>p{margin-top:12px;font-size:13.5px;color:var(--ink-2);line-height:1.7}
+.cmp-item>p b{display:block;font-family:var(--serif-tc);font-size:16px;color:var(--ink)}
+@media (max-width:760px){.ux-cmp{padding:18px;gap:32px}.cmp-pair{gap:10px}.ux-cmp:not(.mob) .cmp-pair{grid-template-columns:1fr}.ux-grid.mob{grid-template-columns:repeat(2,minmax(0,1fr))}}
