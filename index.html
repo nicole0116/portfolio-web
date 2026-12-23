@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;600;900&family=Playfair+Display:ital,wght@0,600;0,800;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261223-1">
+<link rel="stylesheet" href="css/style.css?v=20261223-4">
 </head>
 <body class="guide-off"><!-- 導覽員暫時關閉：移除 guide-off 即可恢復 -->
 
@@ -531,6 +531,67 @@ const WORKS = [
         {i:"i-phone",t:"實機測試與全站同步",d:"上線前用 iPhone、Android 與 iPad 實機再確認；把新的漢堡選單樣式同步到共用頁首，讓全站一致。"}]
     },
     result:[["3 種","找課方式"],["8 種","裝置寬度檢查"]] },
+  { type:"web", tone:"ink", title:"官網表單 UI 改版：12 個表單與完成頁的一致體驗", year:"2026",
+    hero:"images/thumbs/form-ui.jpg",
+    client:"恆逸教育訓練中心", role:"UI 設計、表單規格制定、AI 協作修改、測試驗收", tools:"Angular（官網既有架構）、CSS、AI 協作",
+    bg:"官網 12 個公開表單外觀與行為不一致，填寫時容易卡住。我訂出一套共用的表單規格，套用到 12 個表單與 12 個送出完成頁，文案維持原樣，只改善填寫體驗與視覺。",
+    ux:{
+      lead:"官網 12 個表單各長各的：沒標必填、一進頁面就跳紅字、按鈕的綠色和品牌不搭。我訂出<em>一套表單規格</em>，套用到 <em>12 個表單與 12 個完成頁</em>，文案維持原樣，只讓填寫更順、畫面更一致。",
+      kpi:[["12＋12","個表單與送出完成頁"],["1 套","共用表單規格"],["2 項","新增格式檢查：Email／手機"]],
+      problem:["官網上的表單是潛在學員留下資料的地方，包括線上預約課程、研討會報名、資料索取、聯絡我們、電子報訂閱等 12 個。這些表單是在不同時期做的，外觀和行為都不一致。",
+        "<b>填寫的人很容易卡住</b>：欄位沒標示哪些必填；一進頁面就出現一排「此欄位必填」，好像還沒填就做錯了；資料沒填完時送出按鈕變淡、按不下去；Email 和手機也不檢查格式。視覺上，綠色按鈕和單選鈕跟品牌色不搭，送出後的完成頁也只是一串有圓點的清單。"],
+      problemNote:["延伸","「送出按鈕一律可按」的驗證邏輯，我先在「官網表單送出流程優化」處理過；這次延伸到 12 個表單的視覺、填寫體驗與完成頁。"],
+      usersIntro:"填表的人只有一個目標：把資料填完、送出，並且確定送出成功。過程中他們會問三個問題：",
+      users:[
+        {k:"QUESTION 01",t:"哪些一定要填？",d:"欄位沒標示必填，只能等送出被擋下才知道。",need:"必填欄位加紅色 *，右上方附說明"},
+        {k:"QUESTION 02",t:"我哪裡填錯了？",d:"錯誤要在對的時機出現，也要說清楚是沒填，還是格式不對。",need:"點過欄位或送出後才提示，並跳到第一個錯誤"},
+        {k:"QUESTION 03",t:"真的送出了嗎？",d:"完成頁要一眼看出成功，也要知道接下來會發生什麼。",need:"完成頁加上勾勾，重整資訊層級"}],
+      goals:[
+        {i:"i-check",t:"錯誤提示來得剛好",d:"不在還沒填之前就責備使用者，點過欄位或按下送出才提示。"},
+        {i:"i-grid",t:"12 個表單一套規格",d:"必填標示、欄位、按鈕、單選鈕、錯誤提示全部統一。"},
+        {i:"i-target",t:"回到品牌色",d:"綠色按鈕與單選鈕改為品牌咖啡橘，和官網其他頁面一致。"},
+        {i:"i-pen",t:"文案不動，只改呈現",d:"表單與完成頁的文字維持原樣，降低上線前確認與溝通的成本。"}],
+      iaTitle:["表單規格","FORM SPEC"],
+      ia:{intro:"我先把所有表單共通的元件拆出來，訂成一套規格，再逐一套用到每個表單，最後處理各表單的特殊情況：",
+        stages:[["必填標示","標題後加紅色 *，右上方說明「* 為必填欄位」"],["欄位狀態","淡灰框 → 滑過加深 → 點選橘框光暈 → 錯誤紅框"],["錯誤提示","「!」圖示＋13px 紅字淡入，點過或送出後才出現"],["送出按鈕","永遠可按，品牌咖啡橘，按下跳到第一個錯誤"],["完成頁","綠色勾勾、橘線區塊標題、置中按鈕"]]},
+      decisions:[
+        {k:"決策 01",t:"錯誤提示等使用者動過再出現",d:"原本一進頁面就顯示「此欄位必填」。改成點過該欄位、或按下送出後才出現，搭配「!」圖示與紅框光暈淡入，不再一打開就滿畫面紅字。"},
+        {k:"決策 02",t:"送出永遠可按，按下就帶你到問題處",d:"按下送出後自動捲動，游標停在第一個漏填或格式錯誤的欄位。Email 加上格式檢查，手機需為台灣 09 開頭 10 碼，必填與格式錯誤分開提示。"},
+        {k:"決策 03",t:"最容易漏掉的同意條款，提醒要最明顯",d:"個資同意整句改粗體、加上紅色「*必勾選」；沒勾就送出時，整塊變淡紅底紅框並輕微搖晃。「我不是機器人」也補上標題和一句說明。"},
+        {k:"決策 04",t:"單選鈕、按鈕回到品牌色",d:"綠色、白點偏大的單選鈕改為品牌橘，白點縮小置中、選取時淡橘光暈，選項與文字對齊並去掉外框；送出按鈕由綠色改為咖啡橘，滑過變深。"},
+        {k:"決策 05",t:"附註退到第二層",d:"剩餘字數、電話範例等附註改成 14px 灰色小字，放在欄位下方；大標題改為深灰粗體、logo 縮小，讓欄位本身成為主角。"},
+        {k:"決策 06",t:"完成頁讓人確定「成功了」",d:"標題上方加綠色勾勾；清單去掉圓點、行距加大，區塊標題用左側橘線分組；按鈕置中並排、統一寬度。文字都沒改，只調整排版。"},
+        {k:"決策 07",t:"順手修掉既有問題",d:"Red Hat Lab 頁面的 CSS 裡有一行多餘的文字，讓欄位間距設定失效，一併修正；研討會新增第 2、3 位參加人員時，也不會立刻跳出必填錯誤。"}],
+      team:[
+        {k:"我",t:"規格、設計與驗收",d:"盤點 12 個表單的問題，訂出共用規格與各表單的調整，逐頁並排比對正式站與修改版的畫面，整理成差異報告。"},
+        {k:"AI",t:"協助修改 Angular 程式",d:"依我訂的規格修改表單元件與樣式，並跑自動化測試確認功能正常。"}],
+      compareText:"截圖皆為頁面剛開啟、尚未填寫的狀態。左邊是改版前的正式站，右邊是改版後，點選圖片可以放大看完整頁面。",
+      compare:[
+        {name:"表單",tall:true,items:[
+          {t:"資料索取",before:"images/form-ui/before-request.jpg",after:"images/form-ui/after-request.jpg",d:"必填欄位加紅色 *；單選鈕改品牌橘；附註改灰色小字；「我不是機器人」補上標題與說明；送出按鈕永遠可按。"},
+          {t:"研討會線上報名",before:"images/form-ui/before-seminar.jpg",after:"images/form-ui/after-seminar.jpg",d:"加入 logo；活動資訊去掉圓點，改成標題在左、內容在右的兩欄；不再一進頁面就顯示必填錯誤。"},
+          {t:"留言給恆逸服務信箱",before:"images/form-ui/before-contact.jpg",after:"images/form-ui/after-contact.jpg",d:"Email 新增格式檢查；問題屬性單選鈕改橘色、無外框；送出按鈕由綠色改為咖啡橘。"},
+          {t:"停止發送 EDM",before:"images/form-ui/before-unsub.jpg",after:"images/form-ui/after-unsub.jpg",d:"移除藍色圖片標題；勾選框改品牌橘；都沒勾就送出時，選項區整塊變淡紅底紅框提醒。"}]},
+        {name:"送出完成頁",tall:true,items:[
+          {t:"線上預約課程 完成頁",before:"images/form-ui/before-done-register.jpg",after:"images/form-ui/after-done-register.jpg",d:"標題上方加綠色勾勾；清單去掉圓點；區塊標題改為細橘線；回首頁按鈕置中。"},
+          {t:"免費索取簡介 完成頁",before:"images/form-ui/before-done-brochure.jpg",after:"images/form-ui/after-done-brochure.jpg",d:"移除「Thank You~」圖片，保留勾勾；主文字與說明拉開層級；兩個按鈕置中並排。"}]}],
+      finalText:"其他套用同一套規格的表單與完成頁，點選圖片可以放大。",
+      aiNote:["AI","官網使用 Angular 架構，修改以 AI 協作完成：我負責盤點問題、訂出規格、決定每個表單要怎麼調整，並逐頁截圖比對驗收；AI 依規格修改程式並跑自動化測試。"],
+      screens:[
+        {name:"更多畫面",tall:true,items:[
+          {src:"images/form-ui/brochure.jpg",t:"免費線上索取簡介",d:"郵遞區號、電話分隔符號與剩餘字數改為灰色小字。"},
+          {src:"images/form-ui/redhat.jpg",t:"Red Hat Lab 申請",d:"修正欄位間距；電話範例改為欄位下方的附註。"},
+          {src:"images/form-ui/newsletter.jpg",t:"電子報訂閱",d:"新增「訂閱項目 *」標題，勾選框對齊並改品牌橘。"},
+          {src:"images/form-ui/done-newsletter.jpg",t:"電子報訂閱 完成頁",d:"勾勾與訊息置中，三個連結改為置中並排的按鈕。"}]}],
+      results:[["12","個表單套用同一套規格"],["12","個完成頁重新排版"],["2 項","新增格式檢查：Email／台灣手機"]],
+      outcome:[
+        {i:"i-layout",t:"表單有了共用規格",d:"之後新增表單，直接套用同一套必填標示、欄位狀態、錯誤提示與按鈕樣式。"},
+        {i:"i-book",t:"用差異報告讓大家看得懂改了什麼",d:"12 個表單、12 個完成頁逐頁並排改版前後畫面，並註明哪些是既有問題，方便確認與上線前的檢查。"}],
+      next:[
+        {i:"i-phone",t:"補上手機版排版",d:"課程資料索取頁在手機寬度下還沒有響應式排版，是下一步要處理的既有問題。"},
+        {i:"i-chart",t:"追蹤表單完成率",d:"比較改版前後的送出成功率，以及使用者最常在哪個欄位離開，找出還會卡住的地方。"}]
+    },
+    result:[["12＋12","表單與完成頁"],["1 套","表單規格"]] },
   { type:"web", tone:"ink", title:"PMP 輔考系統：線上模擬測驗與題庫後台", year:"2025",
     hero:"images/thumbs/pmp-exam-home.jpg",
     client:"恆逸教育訓練中心", role:"UI/UX 流程規劃、視覺設計、前端切版（與工程師合作）", tools:"HTML、CSS、Bootstrap、JavaScript",
@@ -989,13 +1050,13 @@ function uxHTML(w,idx){
   const cards=(a,extra)=>`<div class="cs-dec">${a.map(x=>`<div><small>${x.k}</small><b>${x.t}</b><p>${x.d}</p>${extra?extra(x):""}</div>`).join("")}</div>`;
   const screens=u.screens?u.screens.map(g=>`<section class="ux-screens rv">
       <div class="shot-label mono">${ic("i-layout","width:16px;height:16px")}${g.name}<small>${g.items.length} 個畫面</small></div>
-      <div class="ux-grid ${g.mob?"mob":""}">${g.items.map(x=>`<figure><button type="button" class="frame" data-zoom="${idx}" data-zoom-src="${x.src}" data-zoom-title="${w.title}：${x.t}" data-cursor="放大看" aria-label="放大檢視：${x.t}"><img src="${x.src}" alt="${x.t}" loading="lazy" decoding="async"></button><figcaption><b>${x.t}</b>${x.d}</figcaption></figure>`).join("")}</div>
+      <div class="ux-grid ${g.mob?"mob":""} ${g.tall?"tall":""}">${g.items.map(x=>`<figure><button type="button" class="frame" data-zoom="${idx}" data-zoom-src="${x.src}" data-zoom-title="${w.title}：${x.t}" data-cursor="放大看" aria-label="放大檢視：${x.t}"><img src="${x.src}" alt="${x.t}" loading="lazy" decoding="async"></button><figcaption><b>${x.t}</b>${x.d}</figcaption></figure>`).join("")}</div>
     </section>`).join(""):"";
   /* compare：改版前後對照，每組左右並排，點圖可放大 */
   const zf=(src,t)=>`<button type="button" class="frame" data-zoom="${idx}" data-zoom-src="${src}" data-zoom-title="${w.title}：${t}" data-cursor="放大看" aria-label="放大檢視：${t}"><img src="${src}" alt="${t}" loading="lazy" decoding="async"></button>`;
   const compare=u.compare?u.compare.map(g=>`<section class="ux-screens rv">
-      <div class="shot-label mono">${ic(g.mob?"i-phone":"i-web","width:16px;height:16px")}${g.name}<small>${g.items.length} 組對照</small></div>
-      <div class="ux-cmp ${g.mob?"mob":""}">${g.items.map(x=>`<div class="cmp-item">
+      <div class="shot-label mono">${ic(g.mob?"i-phone":g.tall?"i-layout":"i-web","width:16px;height:16px")}${g.name}<small>${g.items.length} 組對照</small></div>
+      <div class="ux-cmp ${g.mob?"mob":""} ${g.tall?"tall":""}">${g.items.map(x=>`<div class="cmp-item">
         <div class="cmp-pair"><figure>${zf(x.before,x.t+"（改版前）")}<figcaption class="mono">BEFORE · 改版前</figcaption></figure><figure class="aft">${zf(x.after,x.t+"（改版後）")}<figcaption class="mono">AFTER · 改版後</figcaption></figure></div>
         <p><b>${x.t}</b>${x.d}</p></div>`).join("")}</div>
     </section>`).join(""):"";
@@ -1368,7 +1429,7 @@ const INTENTS=[
   a:"如果只能看一件，推薦<b>EC-Council 認證職涯地圖互動網頁</b>：把原廠 30 多張認證的靜態路線圖，重新設計成可以操作的儀表板。選擇自己的職務或職涯方向，對應的認證就會即時標示出來，從「看懂一張圖」變成「找到自己的路線」。",
   acts:[GO("看這個專案",WK("EC-Council")),GO("看全部作品","works","all")]},
  {keys:["網站","官網","形象","web","landing"],
-  a:"網站設計目前收錄 4 件，包含 EC-Council 認證職涯地圖、資安選課指南改版、PMP 輔考系統，以及 Google Search Console 除錯與索引修復。",
+  a:"網站設計目前收錄 5 件，包含 EC-Council 認證職涯地圖、資安選課指南改版、官網表單 UI 改版、PMP 輔考系統，以及 Google Search Console 除錯與索引修復。",
   acts:[GO("只看網站作品","works","web")]},
  {keys:["edm","電子報","一頁式","銷售頁","郵件"],
   a:"一頁式 EDM 都附有電腦版與手機版的完整頁面截圖，可以直接在框內捲動瀏覽。Nicole 很重視資訊動線和 CTA 設計，每一件都會先想清楚讀者最在意什麼，再決定版面順序。",

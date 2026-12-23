@@ -880,3 +880,11 @@ footer .container{display:flex;justify-content:space-between;gap:20px;flex-wrap:
 .cmp-item>p{margin-top:12px;font-size:13.5px;color:var(--ink-2);line-height:1.7}
 .cmp-item>p b{display:block;font-family:var(--serif-tc);font-size:16px;color:var(--ink)}
 @media (max-width:760px){.ux-cmp{padding:18px;gap:32px}.cmp-pair{gap:10px}.ux-cmp:not(.mob) .cmp-pair{grid-template-columns:1fr}.ux-grid.mob{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* 直式長頁面（表單）：對照與畫面改用 3:4 比例 */
+/* 長表單只露出上半部；短頁面（完成頁）照原比例完整顯示 */
+.ux-cmp.tall .cmp-pair .frame,.ux-grid.tall .frame{aspect-ratio:auto;max-height:520px;background:#f2efeb}
+.ux-cmp.tall .cmp-pair img,.ux-grid.tall .frame img{height:auto}
+.ux-cmp.tall .cmp-pair{align-items:start}
+.ux-cmp.tall{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 32px}
+.ux-grid.tall{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+@media (max-width:760px){.ux-cmp.tall{grid-template-columns:1fr}.ux-cmp.tall .cmp-pair{grid-template-columns:1fr 1fr}.ux-grid.tall{grid-template-columns:repeat(2,minmax(0,1fr))}}
