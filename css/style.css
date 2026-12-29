@@ -127,6 +127,13 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .hm-disc a:hover{color:var(--accent)}
 .hm-disc a:hover::after{transform:scaleX(1);transform-origin:left}
 .hm-disc a:hover .ic{color:var(--accent);transform:rotate(-10deg)}
+/* 中文對照：滑鼠滑過或鍵盤選到時，出現在英文左側；觸控裝置與窄螢幕直接顯示 */
+.hm-disc .zh{font-size:15px;letter-spacing:.04em;white-space:nowrap;color:var(--accent)}
+@media (hover:hover) and (min-width:901px){
+  .hm-disc .zh{position:absolute;right:100%;top:50%;margin-right:16px;opacity:0;transform:translate(10px,-50%);transition:opacity .3s,transform .4s var(--ease-out);pointer-events:none}
+  .hm-disc a:hover .zh,.hm-disc a:focus-visible .zh{opacity:1;transform:translate(0,-50%)}
+}
+@media (hover:none),(max-width:900px){.hm-disc .zh{font-size:14px;color:var(--ink-2)}}
 .hm-title{position:relative;margin:clamp(90px,14vh,170px) 0 clamp(70px,10vh,120px)}
 .hm-stamp:hover .core{animation:bounce .8s ease infinite}
 @keyframes bounce{50%{transform:translateY(6px)}}
@@ -708,6 +715,8 @@ footer .container{display:flex;justify-content:space-between;gap:20px;flex-wrap:
 .folio .count b{color:var(--accent);font-weight:500}
 .folio .track{width:1px;height:70px;background:var(--hair);position:relative}
 .folio .track i{position:absolute;top:0;left:-1px;width:3px;background:var(--accent);transition:height .6s var(--ease-out)}
+/* 筆電寬度的頁面邊距只有 28px：按鈕縮小並貼近右緣，避免壓到內容 */
+@media (max-width:1430px){.folio{right:2px}.folio button{width:24px;height:24px}}
 .toast{position:fixed;bottom:28px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:12px 22px;font-size:14px;opacity:0;transition:.35s;z-index:300;display:flex;align-items:center;gap:8px;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .kbd-hint{display:flex;align-items:center;gap:6px}
