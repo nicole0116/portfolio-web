@@ -127,13 +127,12 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .hm-disc a:hover{color:var(--accent)}
 .hm-disc a:hover::after{transform:scaleX(1);transform-origin:left}
 .hm-disc a:hover .ic{color:var(--accent);transform:rotate(-10deg)}
-/* 中文對照：滑鼠滑過或鍵盤選到時，出現在英文左側；觸控裝置與窄螢幕直接顯示 */
-.hm-disc .zh{font-size:15px;letter-spacing:.04em;white-space:nowrap;color:var(--accent)}
-@media (hover:hover) and (min-width:901px){
-  .hm-disc .zh{position:absolute;right:100%;top:50%;margin-right:16px;opacity:0;transform:translate(10px,-50%);transition:opacity .3s,transform .4s var(--ease-out);pointer-events:none}
-  .hm-disc a:hover .zh,.hm-disc a:focus-visible .zh{opacity:1;transform:translate(0,-50%)}
-}
-@media (hover:none),(max-width:900px){.hm-disc .zh{font-size:14px;color:var(--ink-2)}}
+/* 滑過或鍵盤選到時，英文原地換成中文；兩層疊在同一格，寬度不變，版面不跳動 */
+.hm-disc .sw{display:grid;overflow:hidden}
+.hm-disc .en,.hm-disc .zh{grid-area:1/1;white-space:nowrap;transition:transform .4s var(--ease-out),opacity .25s}
+.hm-disc .zh{text-align:justify;text-align-last:justify;opacity:0;transform:translateY(100%)}
+@media (hover:hover){.hm-disc a:hover .en{opacity:0;transform:translateY(-100%)}.hm-disc a:hover .zh{opacity:1;transform:none}}
+.hm-disc a:focus-visible .en{opacity:0;transform:translateY(-100%)}.hm-disc a:focus-visible .zh{opacity:1;transform:none}
 .hm-title{position:relative;margin:clamp(90px,14vh,170px) 0 clamp(70px,10vh,120px)}
 .hm-stamp:hover .core{animation:bounce .8s ease infinite}
 @keyframes bounce{50%{transform:translateY(6px)}}
